@@ -1,0 +1,47 @@
+#include <Arduino.h>
+
+#define LEDPIN PIN_PA7
+#define LEDPIN2 PIN_PA6
+
+#define MONITOR_SPEED 115200
+void setup()
+{
+  // put your setup code here, to run once:
+  pinMode(LEDPIN, OUTPUT);
+
+  Serial.begin(MONITOR_SPEED);
+  Serial1.begin(MONITOR_SPEED);
+  Serial2.begin(MONITOR_SPEED);
+
+  int i = 0;
+  while (i < 20)
+  {
+    digitalWriteFast(LEDPIN, HIGH);
+    digitalWriteFast(LEDPIN2, HIGH);
+    delay(50);
+    digitalWriteFast(LEDPIN, LOW);
+    digitalWriteFast(LEDPIN2, LOW);
+    delay(50);
+    i++;
+    Serial.print("Hello");
+    Serial1.print("Hello");
+    Serial2.print("Hello");
+  }
+}
+
+void loop()
+{
+  // put your main code here, to run repeatedly:
+  digitalWriteFast(LEDPIN, HIGH);
+  digitalWriteFast(LEDPIN2, HIGH);
+  Serial.print("a");
+  Serial1.print("b");
+  Serial2.print("c");
+  delay(300);
+  digitalWriteFast(LEDPIN, LOW);
+   digitalWriteFast(LEDPIN2, LOW);
+   Serial.print("d");
+   Serial1.print("e");
+   Serial2.print("f");
+  delay(200);
+}

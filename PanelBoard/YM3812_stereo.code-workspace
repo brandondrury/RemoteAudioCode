@@ -1,0 +1,50 @@
+{
+	"folders": [
+		{
+			"path": "../../../../Yamaha_Synth/YM3812_Programming/YM3812_stereo/YM3812_stereo"
+		},
+		{
+			"name": "YM3812_Programming",
+			"path": "../../../../Yamaha_Synth/YM3812_Programming/YM3812_Programming"
+		},
+		{
+			"name": "IdiotChristmasSender",
+			"path": "../../../../IdiotChristmasLight/Programming/IdiotSender/IdiotChristmasSender"
+		},
+		{
+			"name": "IdiotChristmasReceiver",
+			"path": "../../../../IdiotChristmasLight/Programming/IdiotChristmasReceiver"
+		},
+		{
+			"name": "IdiotChristmasReceiver2",
+			"path": "../../../../IdiotChristmasLight/Programming/IdiotChristmasReceiver2"
+		},
+		{
+			"name": "IdiotSensor",
+			"path": "../../../../IdiotChristmasLight/Programming/IdiotSensor/IdiotSensor"
+		},
+		{
+			"path": "../../../../IdiotChristmasLight/Programming/Blinkee_n_Basics"
+		},
+		{
+			"name": "ATMEGA4808_Test",
+			"path": "."
+		},
+		{
+			"name": "PR2040_Programming_Test",
+			"path": "../../RP2040_Breakout/PR2040_Programming_Test"
+		},
+		{
+			"name": "Full_Speed_USB_Test",
+			"path": "../../USB_FullSpeed_Test/Code/Full_Speed_USB_Test"
+		},
+		{
+			"path": "../../MaxReadingLight/Code/ReadingLight"
+		},
+		{
+			"name": "ReadingLight_Jan_2024",
+			"path": "../../ReadingLight_Jan_2024"
+		}
+	],
+	"settings": {}
+}

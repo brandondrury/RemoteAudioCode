@@ -1,0 +1,70 @@
+#include <Arduino.h>
+
+#define LEDPIN PIN_PA7
+#define LEDPIN2 PIN_PA6
+
+int sensorValue;
+int incomingByte;
+
+#define MONITOR_SPEED 115200
+void setup()
+{
+  // put your setup code here, to run once:
+  pinMode(LEDPIN, OUTPUT);
+
+  Serial.begin(MONITOR_SPEED);
+  Serial1.begin(MONITOR_SPEED);
+
+  sensorValue = analogRead(PIN_PD0);
+  Serial1.println(sensorValue);
+
+  int i = 0;
+
+  while (i < 20)
+  {
+    digitalWriteFast(LEDPIN, HIGH);
+    // digitalWriteFast(LEDPIN2, HIGH);
+    delay(50);
+    digitalWriteFast(LEDPIN, LOW);
+    // digitalWriteFast(LEDPIN2, LOW);
+    delay(50);
+    i++;
+    // Serial.print("Hello");
+    Serial1.print("Hello");
+    // Serial2.print("Hello");
+  }
+  Serial.write(sensorValue);
+  Serial1.write(sensorValue);
+
+  digitalWriteFast(LEDPIN, LOW);
+  delay(1000);
+}
+
+void loop()
+{
+  // put your main code here, to run repeatedly:
+
+  // digitalWriteFast(LEDPIN2, HIGH);
+
+  // I want this thing to sleep if the ADC value doesn't change.  Not sure how to implement that.
+
+  // Use Serial1 to talk to the computer
+  // Use Serial0 to talk to the other device.
+
+  if (Serial.available() > 0)
+  {
+    // read the incoming byte:
+    incomingByte = Serial.read();
+    Serial1.println(incomingByte);
+    digitalWriteFast(LEDPIN, HIGH);
+    delay(300);
+    digitalWriteFast(LEDPIN, LOW);
+
+    // say what you got:
+    // Serial.print("I received: ");
+    // Serial.println(incomingByte, DEC);
+    Serial.write(incomingByte + 1);
+  }
+
+  // delay(300);
+}

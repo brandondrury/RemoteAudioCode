@@ -1,0 +1,21 @@
+{
+	"folders": [
+		{
+			"path": "../../../ATMEGA4808_Test/ATMEGA4808_Test"
+		},
+		{
+			"name": "Panel_Catherine_Audio",
+			"path": "../Panel_Catherine_Audio"
+		},
+		{
+			"name": "Brain_CatherineAudio",
+			"path": "."
+		}
+	],
+	"settings": {
+		"files.associations": {
+			"*.cppx": "cpp",
+			"*.tpp": "cpp"
+		}
+	}
+}

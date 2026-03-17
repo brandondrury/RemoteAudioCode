@@ -1,0 +1,81 @@
+// Uses ATmega4808  (Thunder Magnum dev board)
+#include <Arduino.h>
+
+#define HOUSELEDPIN PIN_PF5
+#define PORCHLEDPIN PIN_PD6
+
+int sensorValue;
+int newsensorValue;
+
+#define MONITOR_SPEED 115200
+void setup()
+{
+  // put your setup code here, to run once:
+  pinMode(HOUSELEDPIN, OUTPUT);
+  pinMode(PORCHLEDPIN, OUTPUT);
+
+  // Setup serial with 2nd ucontroller
+  Serial.begin(MONITOR_SPEED); // PA0 is tx and PA1 is rx
+
+  // Setup serial with computer
+  Serial1.begin(MONITOR_SPEED); // PC0 is tx.   PC1 is rx.
+
+
+  int i=0;
+  for (i; i < 20; i++){
+    digitalWrite(HOUSELEDPIN, LOW);
+    digitalWrite(PORCHLEDPIN, LOW);
+    delay(1000);
+
+    digitalWrite(HOUSELEDPIN, HIGH);
+    digitalWrite(PORCHLEDPIN, HIGH);
+    delay(1000);
+
+  }
+
+
+
+}
+
+void loop()
+{
+
+  // // 10 bit ADC read
+  // newsensorValue = analogRead(PIN_PD0);
+
+  // // throw away the lowest 8 bytes to send just the biggest 2 bits
+  // int Bigbyte = (newsensorValue >> 8);
+
+  // // AND 0b1111111 with ADC read to keep only the lowest 8 bits
+  // int Littlebyte = newsensorValue & 0xFF;
+
+  // // talk to computer com port
+  // Serial1.print("sending: ");
+
+  // // combine back together and talk to computer ( sanity check )
+  // Serial1.println((Bigbyte << 8) + Littlebyte);
+
+  // byte startMarker = 0x3C;
+  // byte endMarker = 0x3E;
+
+  // // Talk to 2nd microcontroller
+  // Serial.write(startMarker);
+  // Serial.write(Bigbyte);
+  // Serial.write(Littlebyte);
+  // Serial.write(endMarker);
+
+
+    int i=0;
+  for (i; i < 20; i++){
+    digitalWrite(HOUSELEDPIN, LOW);
+    digitalWrite(PORCHLEDPIN, LOW);
+    delay(500);
+
+    digitalWrite(HOUSELEDPIN, HIGH);
+    digitalWrite(PORCHLEDPIN, HIGH);
+    delay(500);
+
+  }
+
+  //delay(1000);
+}
